@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-flame="traditional">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Digital Oil Lamp Ceremony 2026 – National College of Education on Technology (NCoET)">
+    <meta name="theme-color" content="#100C08">
+    <title>Digital Oil Lamp Ceremony 2026 | NCoET</title>
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+    <!-- Fonts (graceful system fallbacks are defined in CSS if offline) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Serif+Sinhala:wght@600;700&display=swap">
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#lampStage" data-i18n="skipToLamps">Skip to lamps</a>
+
+    <!-- ============ LOADER ============ -->
+    <div class="loader" id="loader" role="status" aria-live="polite">
+        <div class="loader-inner">
+            <div class="loader-logo logo-frame">
+                <img src="assets/images/ncoet-logo.png" alt="" class="js-logo" width="160" height="160" decoding="async">
+                <span class="logo-fallback" aria-hidden="true">NCoET</span>
+            </div>
+            <div class="loader-flame" aria-hidden="true"><span></span></div>
+            <p class="loader-text" data-i18n="loading">Preparing the ceremony…</p>
+            <div class="loader-bar" aria-hidden="true"><span></span></div>
+        </div>
+    </div>
+
+    <!-- ============ BACKGROUND ============ -->
+    <div class="bg-layer" aria-hidden="true">
+        <div class="bg-pattern"></div>
+        <div class="bg-aura bg-aura--one"></div>
+        <div class="bg-aura bg-aura--two"></div>
+        <div class="bg-aura bg-aura--ambient"></div>
+        <div class="bg-aura bg-aura--celebrate"></div>
+        <svg class="bg-mandala bg-mandala--left" viewBox="0 0 200 200"><use href="#mandala"/></svg>
+        <svg class="bg-mandala bg-mandala--right" viewBox="0 0 200 200"><use href="#mandala"/></svg>
+        <canvas id="particles" class="bg-particles"></canvas>
+        <div class="bg-vignette"></div>
+    </div>
+
+    <!-- ============ HEADER ============ -->
+    <header class="site-header">
+        <div class="topbar">
+            <div class="brand">
+                <div class="brand-logo logo-frame">
+                    <img src="assets/images/ncoet-logo.png" alt="National College of Education on Technology (NCoET) official logo" class="js-logo" width="96" height="96" decoding="async">
+                    <span class="logo-fallback" aria-hidden="true">NCoET</span>
+                </div>
+                <div class="brand-text">
+                    <p class="brand-name">
+                        <span class="brand-line">National College of Education</span>
+                        <span class="brand-line">on Technology</span>
+                    </p>
+                    <p class="brand-local" data-i18n="collegeNameLocal" lang="si"></p>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="lang-switch" role="group" data-i18n-attr="aria-label:language">
+                    <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button>
+                    <button type="button" class="lang-btn" data-lang="si" aria-pressed="false" lang="si">සිං</button>
+                </div>
+                <button type="button" class="icon-btn" id="fullscreenBtn" data-i18n-attr="aria-label:fullscreen;title:fullscreen">
+                    <svg class="icon icon-enter-fs" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+                    <svg class="icon icon-exit-fs" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+                </button>
+                <button type="button" class="icon-btn" id="settingsBtn" aria-controls="settingsPanel" aria-expanded="false" data-i18n-attr="aria-label:settings;title:settings">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="hero">
+            <p class="hero-eyebrow"><span data-i18n="eyebrow">NCoET · Official Ceremony</span></p>
+            <h1 class="hero-title">
+                <span class="hero-title-main" data-i18n="titleMain">Digital Oil Lamp Ceremony</span>
+                <span class="hero-title-year">2026</span>
+            </h1>
+            <svg class="ornament" viewBox="0 0 320 24" aria-hidden="true">
+                <path d="M0 12h120M200 12h120" />
+                <path d="M128 12l8-6 8 6-8 6zM176 12l8-6 8 6-8 6z" class="fill"/>
+                <path d="M160 2c-6 6-6 14 0 20 6-6 6-14 0-20z" class="fill"/>
+                <circle cx="150" cy="12" r="2" class="fill"/><circle cx="170" cy="12" r="2" class="fill"/>
+            </svg>
+            <p class="hero-instruction">
+                <span class="hint-chip"><span aria-hidden="true">☝</span> <span data-i18n="hintSingle">Single tap to light</span></span>
+                <span class="hint-chip"><span aria-hidden="true">✌</span> <span data-i18n="hintDouble">Double tap to extinguish</span></span>
+            </p>
+        </div>
+    </header>
+
+    <main class="main" id="main">
+        <!-- ============ STATS + ACTIONS ============ -->
+        <section class="dashboard" data-i18n-attr="aria-label:controls">
+            <div class="stats" role="group" data-i18n-attr="aria-label:statistics">
+                <div class="stat">
+                    <span class="stat-value" id="statTotal">0</span>
+                    <span class="stat-label" data-i18n="totalLamps">Total Lamps</span>
+                </div>
+                <div class="stat stat--lit">
+                    <span class="stat-value" id="statLit">0</span>
+                    <span class="stat-label" data-i18n="litLamps">Lit Lamps</span>
+                </div>
+                <div class="stat stat--unlit">
+                    <span class="stat-value" id="statUnlit">0</span>
+                    <span class="stat-label" data-i18n="unlitLamps">Unlit Lamps</span>
+                </div>
+                <div class="stat-progress" aria-hidden="true"><span id="statProgress"></span></div>
+            </div>
+
+            <div class="actions">
+                <button type="button" class="btn btn--primary" id="lightAllBtn">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-3 5-6 8-6 12a6 6 0 0 0 12 0c0-4-3-7-6-12z"/></svg>
+                    <span data-i18n="lightAll">Light All Lamps</span>
+                </button>
+                <button type="button" class="btn" id="extinguishAllBtn">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8"/></svg>
+                    <span data-i18n="extinguishAll">Extinguish All</span>
+                </button>
+                <button type="button" class="btn" id="resetLampsBtn">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>
+                    <span data-i18n="resetLamps">Reset Lamps</span>
+                </button>
+                <button type="button" class="btn btn--celebrate" id="celebrateBtn" aria-pressed="false">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.9H22l-6 4.6 2.3 7L12 16.2 5.7 20.5 8 13.5 2 8.9h7.6z"/></svg>
+                    <span data-i18n="celebration">Celebration Mode</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ============ LAMP STAGE ============ -->
+        <section class="stage" id="lampStage" tabindex="-1" aria-labelledby="stageTitle">
+            <h2 class="visually-hidden" id="stageTitle" data-i18n="lampsHeading">Ceremonial Oil Lamps</h2>
+            <div class="stage-frame">
+                <span class="stage-ambient" aria-hidden="true"></span>
+                <span class="corner corner--tl" aria-hidden="true"></span>
+                <span class="corner corner--tr" aria-hidden="true"></span>
+                <span class="corner corner--bl" aria-hidden="true"></span>
+                <span class="corner corner--br" aria-hidden="true"></span>
+                <div class="lamps-grid" id="lampsGrid" role="list"></div>
+            </div>
+            <p class="stage-hint" data-i18n="keyboardHint">Keyboard: Enter lights · Delete extinguishes · Arrow keys move between lamps</p>
+        </section>
+
+        <!-- ============ CONSOLE ============ -->
+        <section class="console">
+            <!-- Music -->
+            <article class="card music" aria-labelledby="musicTitle">
+                <header class="card-head">
+                    <h2 class="card-title" id="musicTitle">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                        <span data-i18n="musicTitle">Ceremony Music</span>
+                    </h2>
+                    <div class="eq" id="musicEq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                </header>
+
+                <div class="now-playing">
+                    <span class="now-label" data-i18n="nowPlaying">Current Track</span>
+                    <span class="now-track" id="currentTrack" aria-live="polite">—</span>
+                    <span class="now-state" id="musicState" data-i18n="stateStopped">Stopped</span>
+                </div>
+
+                <div class="track-list" role="radiogroup" data-i18n-attr="aria-label:selectTrack" id="trackList"></div>
+
+                <div class="seek">
+                    <span class="time" id="timeCurrent">0:00</span>
+                    <input type="range" id="seekBar" class="range" min="0" max="100" step="0.1" value="0" data-i18n-attr="aria-label:seek">
+                    <span class="time" id="timeTotal">0:00</span>
+                </div>
+
+                <div class="player-controls">
+                    <button type="button" class="icon-btn icon-btn--sm" id="loopBtn" aria-pressed="true" data-i18n-attr="aria-label:loop;title:loop">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>
+                    </button>
+                    <button type="button" class="play-btn" id="playBtn" data-i18n-attr="aria-label:play">
+                        <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+                        <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h3v16H7zM14 4h3v16h-3z"/></svg>
+                    </button>
+                    <button type="button" class="icon-btn icon-btn--sm" id="muteBtn" aria-pressed="false" data-i18n-attr="aria-label:mute;title:mute">
+                        <svg class="icon icon-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+                        <svg class="icon icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>
+                    </button>
+                </div>
+
+                <div class="volume">
+                    <label for="volumeBar" data-i18n="volume">Volume</label>
+                    <input type="range" id="volumeBar" class="range" min="0" max="100" step="1" value="70">
+                    <output id="volumeValue" for="volumeBar">70%</output>
+                </div>
+                <p class="card-note" data-i18n="musicNote">Music starts only when you press play.</p>
+            </article>
+
+            <!-- Individual lamps -->
+            <article class="card individual" aria-labelledby="indivTitle">
+                <header class="card-head">
+                    <h2 class="card-title" id="indivTitle">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                        <span data-i18n="individualTitle">Individual Lamp Controls</span>
+                    </h2>
+                </header>
+                <p class="card-note" data-i18n="individualNote">Tap a number to light or extinguish that lamp.</p>
+                <div class="chip-grid" id="lampChips" role="group" data-i18n-attr="aria-label:individualTitle"></div>
+                <button type="button" class="btn btn--ghost btn--block" id="openSettingsInline">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+                    <span data-i18n="customizeLamps">Customize Lamps</span>
+                </button>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 National College of Education on Technology</p>
+        <p class="footer-sub" data-i18n="footerMotto">May the light of knowledge shine forever</p>
+    </footer>
+
+    <!-- ============ SETTINGS DRAWER ============ -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside class="drawer" id="settingsPanel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+        <div class="drawer-head">
+            <h2 class="drawer-title" id="settingsTitle" data-i18n="settings">Settings</h2>
+            <button type="button" class="icon-btn icon-btn--sm" id="closeSettingsBtn" data-i18n-attr="aria-label:close;title:close">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
+
+        <div class="drawer-body">
+            <fieldset class="field">
+                <legend class="field-label" data-i18n="language">Language</legend>
+                <div class="segmented">
+                    <button type="button" class="seg-btn lang-btn" data-lang="en" aria-pressed="true" lang="en">English</button>
+                    <button type="button" class="seg-btn lang-btn" data-lang="si" aria-pressed="false" lang="si">සිංහල</button>
+                </div>
+            </fieldset>
+
+            <fieldset class="field">
+                <legend class="field-label" data-i18n="theme">Theme</legend>
+                <div class="segmented" id="themeGroup">
+                    <button type="button" class="seg-btn" data-theme-value="dark" aria-pressed="true" data-i18n="themeDark">Temple Night</button>
+                    <button type="button" class="seg-btn" data-theme-value="light" aria-pressed="false" data-i18n="themeLight">Ivory Light</button>
+                </div>
+            </fieldset>
+
+            <div class="field">
+                <div class="field-row">
+                    <label class="field-label" for="lampCountInput" data-i18n="lampCount">Number of Lamps</label>
+                    <output class="field-value" id="lampCountValue" for="lampCountInput">15</output>
+                </div>
+                <p class="field-desc" data-i18n="lampCountDesc">Choose between 5 and 30 lamps</p>
+                <input type="range" class="range" id="lampCountInput" min="5" max="30" step="1" value="15">
+            </div>
+
+            <fieldset class="field">
+                <legend class="field-label" data-i18n="lampSize">Lamp Size</legend>
+                <div class="segmented segmented--4" id="sizeGroup">
+                    <button type="button" class="seg-btn" data-size="sm" aria-pressed="false" data-i18n="sizeSm">Small</button>
+                    <button type="button" class="seg-btn" data-size="md" aria-pressed="true" data-i18n="sizeMd">Medium</button>
+                    <button type="button" class="seg-btn" data-size="lg" aria-pressed="false" data-i18n="sizeLg">Large</button>
+                    <button type="button" class="seg-btn" data-size="xl" aria-pressed="false" data-i18n="sizeXl">Extra Large</button>
+                </div>
+            </fieldset>
+
+            <div class="field">
+                <div class="field-row">
+                    <label class="field-label" for="columnsSelect" data-i18n="gridColumns">Grid Columns</label>
+                </div>
+                <p class="field-desc" data-i18n="gridColumnsDesc">Lamps per row (reduced automatically on small screens)</p>
+                <select class="select" id="columnsSelect">
+                    <option value="auto" data-i18n="auto">Auto</option>
+                    <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+                    <option value="5">5</option><option value="6">6</option><option value="7">7</option>
+                    <option value="8">8</option><option value="9">9</option><option value="10">10</option>
+                </select>
+            </div>
+
+            <fieldset class="field">
+                <legend class="field-label" data-i18n="flameColor">Flame Color</legend>
+                <div class="swatches" id="flameGroup">
+                    <button type="button" class="swatch" data-flame="traditional" aria-pressed="true"><span class="swatch-dot"></span><span data-i18n="flameTraditional">Traditional</span></button>
+                    <button type="button" class="swatch" data-flame="golden" aria-pressed="false"><span class="swatch-dot"></span><span data-i18n="flameGolden">Golden</span></button>
+                    <button type="button" class="swatch" data-flame="blue" aria-pressed="false"><span class="swatch-dot"></span><span data-i18n="flameBlue">Blue</span></button>
+                    <button type="button" class="swatch" data-flame="green" aria-pressed="false"><span class="swatch-dot"></span><span data-i18n="flameGreen">Green</span></button>
+                    <button type="button" class="swatch" data-flame="purple" aria-pressed="false"><span class="swatch-dot"></span><span data-i18n="flamePurple">Purple</span></button>
+                    <button type="button" class="swatch" data-flame="rose" aria-pressed="false"><span class="swatch-dot"></span><span data-i18n="flameRose">Rose</span></button>
+                </div>
+            </fieldset>
+
+            <div class="field">
+                <div class="field-row">
+                    <label class="field-label" for="speedInput" data-i18n="animSpeed">Animation Speed</label>
+                    <output class="field-value" id="speedValue" for="speedInput">1×</output>
+                </div>
+                <p class="field-desc" data-i18n="animSpeedDesc">Adjust how fast the flames flicker</p>
+                <input type="range" class="range" id="speedInput" min="0.5" max="3" step="0.25" value="1">
+            </div>
+
+            <div class="field field--switch">
+                <div>
+                    <span class="field-label" id="particlesLabel" data-i18n="particles">Golden Particles</span>
+                    <p class="field-desc" data-i18n="particlesDesc">Subtle floating embers in the background</p>
+                </div>
+                <button type="button" class="switch" id="particlesToggle" role="switch" aria-checked="true" aria-labelledby="particlesLabel"><span></span></button>
+            </div>
+
+            <div class="field field--switch">
+                <div>
+                    <span class="field-label" id="welcomeLabel" data-i18n="welcomeToggle">Celebration Welcome Message</span>
+                    <p class="field-desc" data-i18n="welcomeToggleDesc">Show a welcome banner in Celebration Mode</p>
+                </div>
+                <button type="button" class="switch" id="welcomeToggle" role="switch" aria-checked="true" aria-labelledby="welcomeLabel"><span></span></button>
+            </div>
+
+            <div class="field">
+                <span class="field-label" data-i18n="shortcuts">Keyboard Shortcuts</span>
+                <dl class="shortcuts">
+                    <div><dt><kbd>L</kbd></dt><dd data-i18n="lightAll">Light All Lamps</dd></div>
+                    <div><dt><kbd>X</kbd></dt><dd data-i18n="extinguishAll">Extinguish All</dd></div>
+                    <div><dt><kbd>R</kbd></dt><dd data-i18n="resetLamps">Reset Lamps</dd></div>
+                    <div><dt><kbd>C</kbd></dt><dd data-i18n="celebration">Celebration Mode</dd></div>
+                    <div><dt><kbd>M</kbd></dt><dd data-i18n="playPause">Play / Pause Music</dd></div>
+                    <div><dt><kbd>F</kbd></dt><dd data-i18n="fullscreen">Fullscreen</dd></div>
+                    <div><dt><kbd>S</kbd></dt><dd data-i18n="settings">Settings</dd></div>
+                </dl>
+            </div>
+
+            <button type="button" class="btn btn--danger btn--block" id="resetSettingsBtn">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>
+                <span data-i18n="resetSettings">Reset All Settings</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ============ CELEBRATION WELCOME ============ -->
+    <div class="welcome-backdrop" id="welcomeBackdrop" hidden></div>
+    <div class="welcome" id="welcomeBanner" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" hidden>
+        <button type="button" class="welcome-close icon-btn icon-btn--sm" id="welcomeClose" data-i18n-attr="aria-label:close">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <p class="welcome-ayubowan" lang="si">ආයුබෝවන්</p>
+        <h2 class="welcome-title" id="welcomeTitle" data-i18n="welcomeTitle">Welcome</h2>
+        <p class="welcome-text" data-i18n="welcomeText">to the Digital Oil Lamp Ceremony 2026 of the National College of Education on Technology</p>
+        <p class="welcome-motto" data-i18n="footerMotto">May the light of knowledge shine forever</p>
+    </div>
+
+    <!-- ============ TOASTS + LIVE REGION ============ -->
+    <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+    <div class="visually-hidden" id="srStatus" aria-live="polite"></div>
+
+    <audio id="bgMusic" preload="metadata" loop></audio>
+
+    <!-- ============ SHARED SVG DEFINITIONS ============ -->
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="brass" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stop-color="#3A1F08"/>
+                <stop offset=".12" stop-color="#8A5614"/>
+                <stop offset=".28" stop-color="#EBB748"/>
+                <stop offset=".41" stop-color="#FFF5D4"/>
+                <stop offset=".5" stop-color="#FCE094"/>
+                <stop offset=".64" stop-color="#D99B26"/>
+                <stop offset=".83" stop-color="#7F4E10"/>
+                <stop offset="1" stop-color="#2E1808"/>
+            </linearGradient>
+            <linearGradient id="brassDark" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stop-color="#241204"/>
+                <stop offset=".26" stop-color="#6F430E"/>
+                <stop offset=".46" stop-color="#D49B35"/>
+                <stop offset=".54" stop-color="#F5CA6E"/>
+                <stop offset=".75" stop-color="#693F0D"/>
+                <stop offset="1" stop-color="#1E0E03"/>
+            </linearGradient>
+            <linearGradient id="brassRim" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#FFF9E2"/>
+                <stop offset=".38" stop-color="#FFD46E"/>
+                <stop offset=".75" stop-color="#C88A20"/>
+                <stop offset="1" stop-color="#74470D"/>
+            </linearGradient>
+            <linearGradient id="brassSpec" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#FFFDF0" stop-opacity=".85"/>
+                <stop offset=".5" stop-color="#FFE69E" stop-opacity=".45"/>
+                <stop offset="1" stop-color="#E9AD38" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="oil" cx=".48" cy=".45" r=".52">
+                <stop offset="0" stop-color="#8B5112"/>
+                <stop offset=".55" stop-color="#4A2909"/>
+                <stop offset=".85" stop-color="#281505"/>
+                <stop offset="1" stop-color="#160B02"/>
+            </radialGradient>
+
+            <!-- Traditional Sri Lankan brass standing oil lamp (pahana) -->
+            <symbol id="lamp-shape" viewBox="0 0 120 240">
+                <!-- floor shadow -->
+                <ellipse cx="60" cy="234" rx="47" ry="5.4" fill="#000" opacity=".5"/>
+                <!-- base plate & stepped moulding -->
+                <ellipse cx="60" cy="228.5" rx="44.5" ry="7.2" fill="url(#brassDark)"/>
+                <path d="M18 226c0-10 18-17 42-17s42 7 42 17c0 3.2-18 6.2-42 6.2S18 229.2 18 226z" fill="url(#brass)"/>
+                <ellipse cx="60" cy="226.5" rx="39" ry="4.2" fill="none" stroke="#FFF2C6" stroke-width=".7" opacity=".45"/>
+                <!-- domed foot -->
+                <path d="M29 212c4.5-12.5 16.5-20.5 31-20.5s26.5 8 31 20.5c-8.5 4.2-18.5 6.2-31 6.2s-22.5-2-31-6.2z" fill="url(#brass)"/>
+                <path d="M44 196c-4.5 4.5-7.5 10-9 15.5 4 1.4 8.5 2.2 13 2.5-1-6.5-.5-12.5 2-18-2.2-.2-4.2 0-6 0z" fill="url(#brassSpec)" opacity=".55"/>
+                <ellipse cx="60" cy="193" rx="12.5" ry="3.2" fill="url(#brassRim)"/>
+                <!-- stem with turned kalasa knobs & metallic specular streak -->
+                <path d="M55 192V112h10v80z" fill="url(#brass)"/>
+                <rect x="57.2" y="114" width="2.2" height="76" rx="1" fill="url(#brassSpec)" opacity=".65"/>
+                <ellipse cx="60" cy="178" rx="11.4" ry="5.2" fill="url(#brass)"/>
+                <ellipse cx="60" cy="176.2" rx="9.2" ry="2" fill="url(#brassRim)" opacity=".78"/>
+                <path d="M50.8 158c0-6.2 4.1-10.4 9.2-10.4s9.2 4.2 9.2 10.4-4.1 10.4-9.2 10.4-9.2-4.2-9.2-10.4z" fill="url(#brass)"/>
+                <ellipse cx="56.8" cy="155.5" rx="2.6" ry="5.8" fill="url(#brassSpec)" opacity=".6"/>
+                <ellipse cx="60" cy="140" rx="8.4" ry="3.5" fill="url(#brass)"/>
+                <ellipse cx="58.5" cy="139.2" rx="5.5" ry="1.2" fill="#FFF3CC" opacity=".45"/>
+                <ellipse cx="60" cy="126" rx="12.2" ry="4.8" fill="url(#brass)"/>
+                <ellipse cx="60" cy="124.4" rx="10" ry="1.9" fill="url(#brassRim)" opacity=".78"/>
+                <!-- bowl neck -->
+                <path d="M50 116c2-8 6-12 10-12s8 4 10 12z" fill="url(#brass)"/>
+                <!-- lotus petals under bowl -->
+                <g fill="url(#brass)" stroke="#5A3410" stroke-width=".6">
+                    <path d="M60 106c-7-4-10-12-8-20 5 3 8 10 8 20z"/>
+                    <path d="M60 106c7-4 10-12 8-20-5 3-8 10-8 20z"/>
+                    <path d="M58 106c-11-1-17-8-18-16 6 1 13 7 18 16z"/>
+                    <path d="M62 106c11-1 17-8 18-16-6 1-13 7-18 16z"/>
+                    <path d="M56 104c-14 1-22-5-26-12 7-1 17 3 26 12z"/>
+                    <path d="M64 104c14 1 22-5 26-12-7-1-17 3-26 12z"/>
+                </g>
+                <!-- oil bowl with polished specular band -->
+                <path d="M10 76c2 12.5 22 22.5 50 22.5S108 88.5 110 76z" fill="url(#brass)"/>
+                <path d="M25 78c4 8 15 14 26 16-10-1-21-6-28-14z" fill="url(#brassSpec)" opacity=".5"/>
+                <path d="M14 80c6 8 22 14 46 14s40-6 46-14" fill="none" stroke="#5A3410" stroke-width=".8" opacity=".6"/>
+                <path d="M22 84l2 2M34 88l1.5 2M46 90.5l1 2M60 91.5v2M74 90.5l-1 2M86 88l-1.5 2M98 84l-2 2" stroke="#FFE8A8" stroke-width="1.2" stroke-linecap="round" opacity=".78"/>
+                <!-- double-bevel rim & coconut oil surface -->
+                <ellipse cx="60" cy="76" rx="51.2" ry="8.2" fill="url(#brassRim)"/>
+                <ellipse cx="60" cy="75.4" rx="49.5" ry="6.9" fill="none" stroke="#FFF9E0" stroke-width=".75" opacity=".65"/>
+                <ellipse cx="60" cy="76.2" rx="45" ry="5.6" fill="url(#oil)"/>
+                <ellipse cx="51" cy="75" rx="18" ry="1.7" fill="#FFE29A" opacity=".32"/>
+                <ellipse cx="72" cy="77.2" rx="10" ry="1" fill="#FFD27A" opacity=".18"/>
+                <!-- wick holder spout -->
+                <path d="M55 77c0-6 2-9.2 5-9.2s5 3.2 5 9.2z" fill="url(#brass)"/>
+                <path d="M57.5 76.5c0-4.5.8-7 2-7.5-.4 2.2-.5 4.8-.5 7.5z" fill="#FFF5D4" opacity=".55"/>
+                <!-- wick -->
+                <path d="M59 69c0-3 .4-5 1-6 .6 1 1 3 1 6z" fill="#2B1A0E"/>
+                <path d="M59.6 64.2c.2-.8.5-1.3.8-1.6" stroke="#0E0804" stroke-width="1.2" stroke-linecap="round"/>
+            </symbol>
+
+            <!-- decorative lotus mandala -->
+            <symbol id="mandala" viewBox="0 0 200 200">
+                <g fill="none" stroke="currentColor" stroke-width=".8">
+                    <circle cx="100" cy="100" r="96"/>
+                    <circle cx="100" cy="100" r="88" stroke-dasharray="2 4"/>
+                    <circle cx="100" cy="100" r="60"/>
+                    <circle cx="100" cy="100" r="22"/>
+                    <g id="petal-ring">
+                        <path d="M100 40c10 14 10 28 0 38-10-10-10-24 0-38z"/>
+                        <path d="M100 40c10 14 10 28 0 38-10-10-10-24 0-38z" transform="rotate(30 100 100)"/>
+                        <path d="M100 40c10 14 10 28 0 38-10-10-10-24 0-38z" transform="rotate(60 100 100)"/>
+                        <path d="M100 40c10 14 10 28 0 38-10-10-10-24 0-38z" transform="rotate(90 100 100)"/>
+                        <path d="M100 40c10 14 10 28 0 38-10-10-10-24 0-38z" transform="rotate(120 100 100)"/>
+                        <path d="M100 40c10 14 10 28 0 38-10-10-10-24 0-38z" transform="rotate(150 100 100)"/>
+                    </g>
+                    <use href="#petal-ring" transform="rotate(180 100 100)"/>
+                    <g>
+                        <path d="M100 4c8 10 8 20 0 28-8-8-8-18 0-28z"/>
+                        <path d="M100 4c8 10 8 20 0 28-8-8-8-18 0-28z" transform="rotate(45 100 100)"/>
+                        <path d="M100 4c8 10 8 20 0 28-8-8-8-18 0-28z" transform="rotate(90 100 100)"/>
+                        <path d="M100 4c8 10 8 20 0 28-8-8-8-18 0-28z" transform="rotate(135 100 100)"/>
+                        <path d="M100 4c8 10 8 20 0 28-8-8-8-18 0-28z" transform="rotate(180 100 100)"/>
+                        <path d="M100 4c8 10 8 20 0 28-8-8-8-18 0-28z" transform="rotate(225 100 100)"/>
+                        <path d="M100 4c8 10 8 20 0 28-8-8-8-18 0-28z" transform="rotate(270 100 100)"/>
+                        <path d="M100 4c8 10 8 20 0 28-8-8-8-18 0-28z" transform="rotate(315 100 100)"/>
+                    </g>
+                </g>
+            </symbol>
+        </defs>
+    </svg>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/prefs.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/lamps.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

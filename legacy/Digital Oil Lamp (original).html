@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>15 Digital Oil Lamps</title>
+    <link rel="icon" href="../favicon.ico" sizes="32x32">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0a0000 0%, #1a0a00 50%, #0a0000 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            padding: 20px;
+            transition: background 0.5s;
+        }
+
+        body.light-mode {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 50%, #f5f5f5 100%);
+        }
+
+        .menu-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .menu-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+        }
+
+        .menu-button span {
+            width: 25px;
+            height: 3px;
+            background: #5c1a00;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .menu-button.active span:nth-child(1) {
+            transform: rotate(45deg) translateY(8px);
+        }
+
+        .menu-button.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-button.active span:nth-child(3) {
+            transform: rotate(-45deg) translateY(-8px);
+        }
+
+        .settings-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: rgba(20, 10, 0, 0.98);
+            box-shadow: -5px 0 20px rgba(0,0,0,0.8);
+            z-index: 1999;
+            transition: right 0.4s ease;
+            overflow-y: auto;
+            padding: 80px 30px 30px 30px;
+        }
+
+        body.light-mode .settings-panel {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: -5px 0 20px rgba(0,0,0,0.3);
+        }
+
+        .settings-panel.active {
+            right: 0;
+        }
+
+        .settings-title {
+            color: #FFD700;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        body.light-mode .settings-title {
+            color: #8B4513;
+            text-shadow: none;
+        }
+
+        .setting-group {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .setting-label {
+            color: #FFA500;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        body.light-mode .setting-label {
+            color: #5c1a00;
+        }
+
+        .setting-description {
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        body.light-mode .setting-description {
+            color: #666;
+        }
+
+        .setting-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #FFD700;
+            border-radius: 8px;
+            background: rgba(40, 20, 0, 0.6);
+            color: #FFD700;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        body.light-mode .setting-input {
+            background: #fff;
+            color: #333;
+            border-color: #8B4513;
+        }
+
+        .setting-input:focus {
+            outline: none;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .setting-slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: rgba(255, 215, 0, 0.3);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .setting-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #FFD700;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .setting-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #FFD700;
+            cursor: pointer;
+            border: none;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: rgba(100, 100, 100, 0.5);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: #51CF66;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            transition: left 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .toggle-switch.active::after {
+            left: 33px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .setting-button {
+            flex: 1;
+            padding: 10px 15px;
+            border: 2px solid #FFD700;
+            border-radius: 8px;
+            background: rgba(40, 20, 0, 0.6);
+            color: #FFD700;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        body.light-mode .setting-button {
+            background: #fff;
+            color: #8B4513;
+            border-color: #8B4513;
+        }
+
+        .setting-button:hover {
+            background: #FFD700;
+            color: #5c1a00;
+            transform: translateY(-2px);
+        }
+
+        .setting-button.active {
+            background: #FFD700;
+            color: #5c1a00;
+        }
+
+        .slider-value {
+            display: inline-block;
+            color: #FFD700;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        body.light-mode .slider-value {
+            color: #8B4513;
+        }
+
+        @media (max-width: 600px) {
+            .settings-panel {
+                width: 100%;
+                right: -100%;
+            }
+        }
+
+        .container {
+            text-align: center;
+            width: 100%;
+            max-width: 1400px;
+        }
+
+        .header {
+            margin-bottom: 40px;
+        }
+
+        .main-title {
+            color: #FFD700;
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 
+                0 0 30px rgba(255, 215, 0, 0.6),
+                0 0 15px rgba(255, 165, 0, 0.4),
+                3px 3px 6px rgba(0,0,0,0.7);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            line-height: 1.3;
+            transition: color 0.5s;
+        }
+
+        body.light-mode .main-title {
+            color: #8B4513;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .instruction-text {
+            color: #FFA500;
+            font-size: 16px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        body.light-mode .instruction-text {
+            color: #8B4513;
+        }
+
+        .music-controls {
+            margin-top: 40px;
+            text-align: center;
+            padding-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .music-selector {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .music-select {
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: 500;
+            border: 2px solid #FFD700;
+            border-radius: 8px;
+            background: rgba(20, 10, 0, 0.8);
+            color: #FFD700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+        }
+
+        .music-select:hover {
+            background: rgba(40, 20, 0, 0.9);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .music-select option {
+            background: #1a0a00;
+            color: #FFD700;
+        }
+
+        .music-button {
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+            background: linear-gradient(135deg, #FF6B6B 0%, #C92A2A 100%);
+            color: white;
+        }
+
+        .music-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.7);
+        }
+
+        .music-button.playing {
+            background: linear-gradient(135deg, #51CF66 0%, #2F9E44 100%);
+        }
+
+        .lamps-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 30px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 1200px) {
+            .lamps-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .lamps-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .main-title {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .lamps-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            .main-title {
+                font-size: 24px;
+            }
+        }
+
+        .lamp-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 20px;
+        }
+
+        .lamp-container {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .lamp-container:hover {
+            transform: scale(1.05);
+        }
+
+        .lamp-stand {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 55px;
+            height: 22px;
+            background: 
+                linear-gradient(180deg, 
+                    #8B6F47 0%,
+                    #6B5435 40%,
+                    #4D3C24 70%,
+                    #3D2F1A 100%);
+            border-radius: 50%;
+            box-shadow: 
+                0 4px 10px rgba(0,0,0,0.7),
+                inset 0 1px 2px rgba(180, 140, 100, 0.3);
+        }
+
+        .lamp-stand::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            height: 10px;
+            background: linear-gradient(180deg, 
+                #A57F4D 0%,
+                #8B6F47 100%);
+            border-radius: 50%;
+        }
+
+        .lamp-body {
+            position: absolute;
+            bottom: 75px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 65px;
+            background: 
+                radial-gradient(ellipse at 50% 20%, rgba(200, 50, 20, 0.4) 0%, transparent 40%),
+                radial-gradient(ellipse at 50% 100%, rgba(20, 5, 0, 0.8) 0%, transparent 60%),
+                linear-gradient(180deg, 
+                    #B83820 0%, 
+                    #A02818 8%,
+                    #8B1E10 18%,
+                    #7A1A0D 30%,
+                    #6B160A 45%,
+                    #5C1308 60%, 
+                    #4D1006 75%,
+                    #3E0D05 88%,
+                    #2F0A03 100%);
+            border-radius: 50% 50% 48% 48% / 35% 35% 65% 65%;
+            box-shadow: 
+                inset 0 8px 15px rgba(255, 80, 40, 0.15),
+                inset 0 -12px 30px rgba(0,0,0,0.8),
+                0 10px 25px rgba(0,0,0,0.8);
+            overflow: visible;
+            border: 1.5px solid rgba(60, 15, 5, 0.6);
+        }
+
+        .lamp-rim {
+            position: absolute;
+            top: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 102%;
+            height: 12px;
+            background: 
+                linear-gradient(180deg, 
+                    #F5C85C 0%,
+                    #DDA330 30%,
+                    #C17F1C 65%,
+                    #7D4E0F 100%);
+            border-radius: 50%;
+            box-shadow: 
+                0 3px 8px rgba(245, 200, 92, 0.6),
+                inset 0 2px 4px rgba(255, 240, 200, 0.5);
+        }
+
+        .pattern-overlay {
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            width: 80%;
+            height: 60%;
+            pointer-events: none;
+        }
+
+        .swirl {
+            position: absolute;
+            width: 25px;
+            height: 15px;
+            border: 2px solid #FFB830;
+            opacity: 0.9;
+        }
+
+        .swirl-left {
+            top: 50%;
+            left: 5%;
+            border-radius: 60% 0 60% 60%;
+            border-right: none;
+            border-bottom: none;
+            transform: translateY(-50%) rotate(-35deg);
+        }
+
+        .swirl-right {
+            top: 50%;
+            right: 5%;
+            border-radius: 0 60% 60% 60%;
+            border-left: none;
+            border-bottom: none;
+            transform: translateY(-50%) rotate(35deg);
+        }
+
+        .center-dot {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 15px;
+            height: 15px;
+            border: 2px solid #FFD700;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,223,0,0.3), transparent);
+        }
+
+        .decorative-dot {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #FFB830;
+            border-radius: 50%;
+            box-shadow: 0 0 3px rgba(255, 165, 0, 0.8);
+        }
+
+        .dot1 { top: 20%; left: 20%; }
+        .dot2 { top: 20%; right: 20%; }
+        .dot3 { top: 50%; left: 10%; }
+        .dot4 { top: 50%; right: 10%; }
+        .dot5 { bottom: 20%; left: 20%; }
+        .dot6 { bottom: 20%; right: 20%; }
+
+        .oil-surface {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            height: 22px;
+            background: 
+                radial-gradient(ellipse at 50% 50%, 
+                    rgba(255, 200, 50, 0.5) 0%,
+                    rgba(200, 120, 20, 0.3) 60%,
+                    rgba(139, 69, 19, 0.5) 100%);
+            border-radius: 50%;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.4);
+        }
+
+        .wick-base {
+            position: absolute;
+            bottom: 132px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 12px;
+            background: linear-gradient(180deg, #2c1810 0%, #1a0f08 100%);
+            border-radius: 2px;
+        }
+
+        .wick {
+            position: absolute;
+            bottom: 144px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 10px;
+            background: linear-gradient(180deg, #3d2814 0%, #1a1a1a 100%);
+            border-radius: 1px;
+        }
+
+        .flame {
+            position: absolute;
+            bottom: 154px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25px;
+            height: 40px;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            filter: blur(0.3px);
+            pointer-events: none;
+        }
+
+        .flame.lit {
+            opacity: 1;
+        }
+
+        .flame-outer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center bottom, 
+                rgba(255, 80, 0, 0.95) 0%,
+                rgba(255, 120, 0, 0.85) 30%,
+                rgba(255, 180, 0, 0.6) 60%,
+                transparent 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker-outer 2.5s ease-in-out infinite;
+        }
+
+        .flame-middle {
+            position: absolute;
+            top: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 18px;
+            height: 28px;
+            background: radial-gradient(ellipse at center bottom,
+                rgba(255, 150, 0, 0.95) 0%,
+                rgba(255, 200, 0, 0.85) 50%,
+                transparent 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker-middle 2s ease-in-out infinite;
+        }
+
+        .flame-inner {
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 20px;
+            background: radial-gradient(ellipse at center bottom,
+                rgba(255, 255, 220, 1) 0%,
+                rgba(255, 240, 180, 0.95) 40%,
+                transparent 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker-inner 1.8s ease-in-out infinite;
+        }
+
+        .glow {
+            position: absolute;
+            bottom: 135px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle,
+                rgba(255, 180, 0, 0.4) 0%,
+                rgba(255, 140, 0, 0.25) 30%,
+                transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.8s;
+            pointer-events: none;
+        }
+
+        .glow.lit {
+            opacity: 1;
+            animation: glow-pulse 3.5s ease-in-out infinite;
+        }
+
+        @keyframes flicker-outer {
+            0%, 100% { transform: scale(1) translateY(0); opacity: 0.95; }
+            20% { transform: scale(1.05, 1.08) translateY(-2px); opacity: 1; }
+            40% { transform: scale(0.98, 0.96) translateY(1px); opacity: 0.9; }
+            60% { transform: scale(1.03, 1.04) translateY(-1px); opacity: 0.95; }
+            80% { transform: scale(0.99, 0.98) translateY(0.5px); opacity: 0.92; }
+        }
+
+        @keyframes flicker-middle {
+            0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+            33% { transform: translateX(-50%) scale(1.04, 1.06); opacity: 0.95; }
+            66% { transform: translateX(-50%) scale(0.97, 0.95); opacity: 0.85; }
+        }
+
+        @keyframes flicker-inner {
+            0%, 100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            25% { opacity: 0.9; transform: translateX(-50%) translateY(-1px); }
+            50% { opacity: 0.95; transform: translateX(-50%) translateY(0.5px); }
+            75% { opacity: 0.85; transform: translateX(-50%) translateY(-0.5px); }
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+            50% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+        }
+
+        .lamp-number {
+            color: #FFA500;
+            font-size: 14px;
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(255, 165, 0, 0.5);
+            margin-top: 5px;
+            transition: color 0.5s;
+        }
+
+        body.light-mode .lamp-number {
+            color: #8B4513;
+            text-shadow: none;
+        }
+    </style>
+</head>
+<body>
+    <button class="menu-button" id="menuBtn" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div class="settings-panel" id="settingsPanel">
+        <h2 class="settings-title">⚙️ Customize Settings</h2>
+        
+        <div class="setting-group">
+            <label class="setting-label">Number of Lamps</label>
+            <p class="setting-description">Choose how many lamps to display (5-30)</p>
+            <input type="range" class="setting-slider" id="lampCount" min="5" max="30" value="15" oninput="updateLampCount(this.value)">
+            <span class="slider-value" id="lampCountValue">15</span>
+        </div>
+
+        <div class="setting-group">
+            <label class="setting-label">Grid Columns</label>
+            <p class="setting-description">Number of lamps per row</p>
+            <input type="range" class="setting-slider" id="gridColumns" min="3" max="6" value="5" oninput="updateGridColumns(this.value)">
+            <span class="slider-value" id="gridColumnsValue">5</span>
+        </div>
+
+        <div class="setting-group">
+            <label class="setting-label">Dark / Light Mode</label>
+            <p class="setting-description">Toggle between dark and light themes</p>
+            <div class="toggle-switch" id="themeToggle" onclick="toggleTheme()"></div>
+        </div>
+
+        <div class="setting-group">
+            <label class="setting-label">Lamp Size</label>
+            <p class="setting-description">Adjust the size of lamps</p>
+            <div class="button-group">
+                <button class="setting-button" onclick="setLampSize('small')">Small</button>
+                <button class="setting-button active" onclick="setLampSize('medium')">Medium</button>
+                <button class="setting-button" onclick="setLampSize('large')">Large</button>
+            </div>
+        </div>
+
+        <div class="setting-group">
+            <label class="setting-label">Flame Color</label>
+            <p class="setting-description">Change flame color theme</p>
+            <div class="button-group">
+                <button class="setting-button active" onclick="setFlameColor('orange')">Orange</button>
+                <button class="setting-button" onclick="setFlameColor('blue')">Blue</button>
+                <button class="setting-button" onclick="setFlameColor('green')">Green</button>
+                <button class="setting-button" onclick="setFlameColor('purple')">Purple</button>
+            </div>
+        </div>
+
+        <div class="setting-group">
+            <label class="setting-label">Flame Animation Speed</label>
+            <p class="setting-description">Adjust flame flicker speed</p>
+            <input type="range" class="setting-slider" id="animSpeed" min="0.5" max="3" step="0.5" value="1" oninput="updateAnimSpeed(this.value)">
+            <span class="slider-value" id="animSpeedValue">1x</span>
+        </div>
+
+        <div class="setting-group">
+            <label class="setting-label">Quick Actions</label>
+            <div class="button-group">
+                <button class="setting-button" onclick="lightAllLamps()">🔥 Light All</button>
+                <button class="setting-button" onclick="extinguishAllLamps()">💨 Extinguish All</button>
+            </div>
+        </div>
+
+        <div class="setting-group">
+            <button class="setting-button" style="width: 100%; background: #FF6B6B; color: white; border-color: #C92A2A;" onclick="resetSettings()">🔄 Reset to Default</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1 class="main-title">NATIONAL COLLEGE OF EDUCATION<br>ON TECHNOLOGY</h1>
+            <p class="instruction-text">👆 Single touch to light | Double touch to extinguish</p>
+        </div>
+        
+        <div class="lamps-grid" id="lampsGrid"></div>
+        
+        <div class="music-controls">
+            <div class="music-selector">
+                <select class="music-select" id="musicSelect" onchange="changeMusic()">
+                    <option value="music1">Traditional Lamp Music-01</option>
+                    <option value="music2">Traditional Lamp Music-02</option>
+                </select>
+                <button class="music-button" id="musicBtn" onclick="toggleMusic()">🎵 Play Music</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source id="audioSource" src="../Traditional lamp Music-01.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const lampStates = [];
+        const lastTapTime = [];
+        let isPlaying = false;
+        let currentLampCount = 15;
+        let currentGridColumns = 5;
+        let currentLampSize = 'medium';
+        let currentFlameColor = 'orange';
+
+        const musicFiles = {
+            music1: '../Traditional lamp Music-01.mp3',
+            music2: '../Traditional lamp Music-02.mp3'
+        };
+
+        function toggleMenu() {
+            const panel = document.getElementById('settingsPanel');
+            const btn = document.getElementById('menuBtn');
+            panel.classList.toggle('active');
+            btn.classList.toggle('active');
+        }
+
+        function toggleTheme() {
+            const toggle = document.getElementById('themeToggle');
+            document.body.classList.toggle('light-mode');
+            toggle.classList.toggle('active');
+        }
+
+        function updateLampCount(value) {
+            document.getElementById('lampCountValue').textContent = value;
+            currentLampCount = parseInt(value);
+            regenerateLamps();
+        }
+
+        function updateGridColumns(value) {
+            document.getElementById('gridColumnsValue').textContent = value;
+            currentGridColumns = parseInt(value);
+            document.querySelector('.lamps-grid').style.gridTemplateColumns = `repeat(${value}, 1fr)`;
+        }
+
+        function setLampSize(size) {
+            currentLampSize = size;
+            const buttons = document.querySelectorAll('.setting-group:nth-child(4) .setting-button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const containers = document.querySelectorAll('.lamp-container');
+            containers.forEach(container => {
+                if (size === 'small') {
+                    container.style.transform = 'scale(0.8)';
+                } else if (size === 'large') {
+                    container.style.transform = 'scale(1.2)';
+                } else {
+                    container.style.transform = 'scale(1)';
+                }
+            });
+        }
+
+        function setFlameColor(color) {
+            currentFlameColor = color;
+            const buttons = document.querySelectorAll('.setting-group:nth-child(5) .setting-button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const flames = document.querySelectorAll('.flame-outer, .flame-middle, .flame-inner');
+            flames.forEach((flame) => {
+                const type = flame.className.includes('outer') ? 'outer' : flame.className.includes('middle') ? 'middle' : 'inner';
+                
+                if (color === 'blue') {
+                    if (type === 'outer') flame.style.background = 'radial-gradient(ellipse at center bottom, rgba(0, 150, 255, 0.95) 0%, rgba(0, 200, 255, 0.85) 30%, rgba(100, 220, 255, 0.6) 60%, transparent 100%)';
+                    else if (type === 'middle') flame.style.background = 'radial-gradient(ellipse at center bottom, rgba(100, 200, 255, 0.95) 0%, rgba(150, 220, 255, 0.85) 50%, transparent 100%)';
+                    else flame.style.background = 'radial-gradient(ellipse at center bottom, rgba(220, 240, 255, 1) 0%, rgba(180, 220, 255, 0.95) 40%, transparent 100%)';
+                } else if (color === 'green') {
+                    if (type === 'outer') flame.style.background = 'radial-gradient(ellipse at center bottom, rgba(50, 255, 100, 0.95) 0%, rgba(100, 255, 150, 0.85) 30%, rgba(150, 255, 180, 0.6) 60%, transparent 100%)';
+                    else if (type === 'middle') flame.style.background = 'radial-gradient(ellipse at center bottom, rgba(100, 255, 150, 0.95) 0%, rgba(150, 255, 200, 0.85) 50%, transparent 100%)';
+                    else flame.style.background = 'radial-gradient(ellipse at center bottom, rgba(220, 255, 230, 1) 0%, rgba(180, 255, 210, 0.95) 40%, transparent 100%)';
+                } else if (color === 'purple') {
+                    if (type === 'outer') flame.style.background = 'radial-gradient(ellipse at center bottom, rgba(200, 50, 255, 0.95) 0%, rgba(220, 100, 255, 0.85) 30%, rgba(230, 150, 255, 0.6) 60%, transparent 100%)';
+                    else if (type === 'middle') flame.style.background = 'radial-gradient(ellipse at center bottom, rgba(220, 100, 255, 0.95) 0%, rgba(230, 150, 255, 0.85) 50%, transparent 100%)';
+                    else flame.style.background = 'radial-gradient(ellipse at center bottom, rgba(250, 220, 255, 1) 0%, rgba(240, 180, 255, 0.95) 40%, transparent 100%)';
+                } else {
+                    if (type === 'outer') flame.style.background = 'radial-gradient(ellipse at center bottom, rgba(255, 80, 0, 0.95) 0%, rgba(255, 120, 0, 0.85) 30%, rgba(255, 180, 0, 0.6) 60%, transparent 100%)';
+                    else if (type === 'middle') flame.style.background = 'radial-gradient(ellipse at center bottom, rgba(255, 150, 0, 0.95) 0%, rgba(255, 200, 0, 0.85) 50%, transparent 100%)';
+                    else flame.style.background = 'radial-gradient(ellipse at center bottom, rgba(255, 255, 220, 1) 0%, rgba(255, 240, 180, 0.95) 40%, transparent 100%)';
+                }
+            });
+        }
+
+        function updateAnimSpeed(value) {
+            document.getElementById('animSpeedValue').textContent = value + 'x';
+            const flames = document.querySelectorAll('.flame-outer, .flame-middle, .flame-inner, .glow');
+            flames.forEach(flame => {
+                flame.style.animationDuration = (2.5 / value) + 's';
+            });
+        }
+
+        function lightAllLamps() {
+            for (let i = 0; i < currentLampCount; i++) {
+                const wrapper = document.querySelectorAll('.lamp-wrapper')[i];
+                if (wrapper) {
+                    const flame = wrapper.querySelector('.flame');
+                    const glow = wrapper.querySelector('.glow');
+                    
+                    flame.classList.add('lit');
+                    glow.classList.add('lit');
+                    lampStates[i] = true;
+                }
+            }
+        }
+
+        function extinguishAllLamps() {
+            for (let i = 0; i < currentLampCount; i++) {
+                const wrapper = document.querySelectorAll('.lamp-wrapper')[i];
+                if (wrapper) {
+                    const flame = wrapper.querySelector('.flame');
+                    const glow = wrapper.querySelector('.glow');
+                    
+                    flame.classList.remove('lit');
+                    glow.classList.remove('lit');
+                    lampStates[i] = false;
+                }
+            }
+        }
+
+        function resetSettings() {
+            document.getElementById('lampCount').value = 15;
+            document.getElementById('gridColumns').value = 5;
+            document.getElementById('animSpeed').value = 1;
+            updateLampCount(15);
+            updateGridColumns(5);
+            updateAnimSpeed(1);
+            setLampSize('medium');
+            setFlameColor('orange');
+            document.body.classList.remove('light-mode');
+            document.getElementById('themeToggle').classList.remove('active');
+        }
+
+        function regenerateLamps() {
+            const grid = document.getElementById('lampsGrid');
+            grid.innerHTML = '';
+            lampStates.length = 0;
+            lastTapTime.length = 0;
+            
+            for (let i = 0; i < currentLampCount; i++) {
+                const lampWrapper = createLamp(i);
+                grid.appendChild(lampWrapper);
+                
+                const container = lampWrapper.querySelector('.lamp-container');
+                container.addEventListener('click', () => handleLampClick(i));
+            }
+        }
+
+        function changeMusic() {
+            const select = document.getElementById('musicSelect');
+            const audio = document.getElementById('bgMusic');
+            const audioSource = document.getElementById('audioSource');
+            const wasPlaying = isPlaying;
+            
+            if (wasPlaying) {
+                audio.pause();
+            }
+            
+            audioSource.src = musicFiles[select.value];
+            audio.load();
+            
+            if (wasPlaying) {
+                audio.play();
+            }
+        }
+
+        function toggleMusic() {
+            const audio = document.getElementById('bgMusic');
+            const button = document.getElementById('musicBtn');
+            
+            if (isPlaying) {
+                audio.pause();
+                button.innerHTML = '🎵 Play Music';
+                button.classList.remove('playing');
+                isPlaying = false;
+            } else {
+                audio.play();
+                button.innerHTML = '⏸️ Pause Music';
+                button.classList.add('playing');
+                isPlaying = true;
+            }
+        }
+
+        function createLamp(index) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'lamp-wrapper';
+            wrapper.innerHTML = `
+                <div class="lamp-container">
+                    <div class="glow" data-lamp="${index}"></div>
+                    <div class="flame" data-lamp="${index}">
+                        <div class="flame-outer"></div>
+                        <div class="flame-middle"></div>
+                        <div class="flame-inner"></div>
+                    </div>
+                    <div class="wick"></div>
+                    <div class="wick-base"></div>
+                    <div class="lamp-body">
+                        <div class="lamp-rim"></div>
+                        <div class="pattern-overlay">
+                            <div class="center-dot"></div>
+                            <div class="swirl swirl-left"></div>
+                            <div class="swirl swirl-right"></div>
+                            <div class="decorative-dot dot1"></div>
+                            <div class="decorative-dot dot2"></div>
+                            <div class="decorative-dot dot3"></div>
+                            <div class="decorative-dot dot4"></div>
+                            <div class="decorative-dot dot5"></div>
+                            <div class="decorative-dot dot6"></div>
+                        </div>
+                        <div class="oil-surface"></div>
+                    </div>
+                    <div class="lamp-stand"></div>
+                </div>
+                <div class="lamp-number">${index + 1}</div>
+            `;
+            
+            lampStates[index] = false;
+            lastTapTime[index] = 0;
+            return wrapper;
+        }
+
+        function handleLampClick(index) {
+            const currentTime = new Date().getTime();
+            const tapGap = currentTime - lastTapTime[index];
+            
+            if (tapGap < 300 && tapGap > 0) {
+                extinguishLamp(index);
+            } else {
+                lightLamp(index);
+            }
+            
+            lastTapTime[index] = currentTime;
+        }
+
+        function lightLamp(index) {
+            const wrapper = document.querySelectorAll('.lamp-wrapper')[index];
+            if (wrapper) {
+                const flame = wrapper.querySelector('.flame');
+                const glow = wrapper.querySelector('.glow');
+                
+                flame.classList.add('lit');
+                glow.classList.add('lit');
+                lampStates[index] = true;
+            }
+        }
+
+        function extinguishLamp(index) {
+            const wrapper = document.querySelectorAll('.lamp-wrapper')[index];
+            if (wrapper) {
+                const flame = wrapper.querySelector('.flame');
+                const glow = wrapper.querySelector('.glow');
+                
+                flame.classList.remove('lit');
+                glow.classList.remove('lit');
+                lampStates[index] = false;
+            }
+        }
+
+        function initLamps() {
+            const grid = document.getElementById('lampsGrid');
+            for (let i = 0; i < 15; i++) {
+                const lampWrapper = createLamp(i);
+                grid.appendChild(lampWrapper);
+                
+                const container = lampWrapper.querySelector('.lamp-container');
+                container.addEventListener('click', () => handleLampClick(i));
+            }
+        }
+
+        initLamps();
+    </script>
+</body>
+</html>
